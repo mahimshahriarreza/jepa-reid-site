@@ -49,7 +49,7 @@ window.NextPage = (() => {
       idea: "Group all training clips into \"probably the same person\" clusters, train as if those groups were real names, and regroup every few epochs as the model gets better. If it works, fewer real labels are needed.",
       status: "planned", result: "" },
     { id: "E10", group: "check", title: "Does V-JEPA use motion?", cost: "1 test, about 15 minutes",
-      why: "An open question in the paper's limits: V-JEPA reads 16 frames in order, but we never checked whether the order matters to it.",
+      why: "An open question from the report's limits: V-JEPA reads 16 frames in order, but we never checked whether the order matters to it.",
       idea: "Score V-JEPA ViT-L with its frames in the right order and again shuffled. If the score barely moves, it recognises people by appearance alone.",
       status: "planned", result: "" },
   ];
@@ -73,8 +73,8 @@ window.NextPage = (() => {
     <div class="page-head">
       <span class="eyebrow"><span class="dot" style="--c:var(--yellow)"></span>WHAT'S NEXT · DEC 7 TO 10</span>
       <h1>Ten ways to make it <mark data-tag="PASS MARK · ${PASS}">better.</mark></h1>
-      <p>The report ends with ideas for improving our Temporal LeJEPA. Over four days we test every one of them, one change at a
-        time, with the same rules as the rest of the project. This page explains each idea and fills in as results come in.</p>
+      <p>Over four days we test ten ideas for improving our Temporal LeJEPA, one change at a time, with the same rules as the
+        rest of the project. This page explains each idea and fills in as results come in.</p>
     </div>
 
     <div class="nx-rules">
