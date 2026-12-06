@@ -1,0 +1,2 @@
+# encrypted data is binary: never let Git change line endings in it
+*.enc binary
