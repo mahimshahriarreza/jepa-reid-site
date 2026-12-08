@@ -23,7 +23,8 @@ window.LabPage = (() => {
                                        ["lup", "+ LUPerson (½ of each step)"], ["lup34", "+ LUPerson (⅓ of each step)"]] }] },
         { id: "pre", n: 2, title: "Pretraining task", sub: "how it learns without labels", ic: "eye", c: "var(--mint)",
           opts: [{ k: "objective", vals: [["none", "None · random start"], ["lejepa", "Single frame · 2 big + 4 small crops agree"],
-                                            ["temporal", "Temporal · 4 past frames → 4 future"]] }] },
+                                            ["temporal", "Temporal · 4 past frames → 4 future"],
+                                            ["temporal_parts", "Temporal + body parts · also predict 4 body bands"]] }] },
         { id: "enc", n: 3, title: "Encoder", sub: "ViT-Tiny · 12 layers · 5.5M parameters", ic: "layers", c: "var(--blue)", opts: [] },
         { id: "lab", n: 4, title: "Training with labels", sub: "ID loss + triplet loss", ic: "tag", c: "var(--yellow)",
           opts: [{ k: "labels", vals: [[1, "On"], [0, "Off · no labels at all"]] },
@@ -36,8 +37,9 @@ window.LabPage = (() => {
                  { k: "c", label: "Camera normalisation", vals: [[0, "Off"], [1, "On"]] },
                  { k: "r", label: "Re-ranking", vals: [[0, "Off"], [1, "On"]] }] },
       ],
-      start: { data: "web_v2", objective: "temporal", labels: 1, tricks: 1, P: 32, all: 0, f: 32, m: 1, c: 0, r: 0 },
-      presets: (meta) => [["★ Final model (625 people)", "tiny_sup_web_v2_p32_all", { f: 32, m: 1, c: 0, r: 1 }],
+      start: { data: "web_v2", objective: "temporal_parts", labels: 1, tricks: 1, P: 32, all: 0, f: 32, m: 1, c: 0, r: 0 },
+      presets: (meta) => [["★ Final model (625 people)", "tiny_sup_e7_parts_all", { f: 32, m: 1, c: 0, r: 1 }],
+                      ["Before body parts (625 people)", "tiny_sup_web_v2_p32_all", { f: 32, m: 1, c: 0, r: 1 }],
                       ["Best on 525 people", best525(meta), { f: 32, m: 1, c: 0, r: 0 }],
                       // these two are ideas, not single runs: they stay ticked while the idea holds
                       ["Random start", "tiny_tricks_scratch", { f: 32, m: 1, c: 0, r: 0 }, (s) => !!s.labels && s.objective === "none"],
@@ -64,7 +66,7 @@ window.LabPage = (() => {
       },
       describe(s) {
         const pre = s.objective === "none" ? "a random start"
-          : `${s.objective === "temporal" ? "temporal" : "single-frame"} pretraining on ${{ mars: "MARS only", web_v1: "MARS + web cut-outs v1",
+          : `${{ temporal: "temporal", temporal_parts: "temporal + body-part", lejepa: "single-frame" }[s.objective]} pretraining on ${{ mars: "MARS only", web_v1: "MARS + web cut-outs v1",
               web_v2: "MARS + web cut-outs v2", lup: "MARS + web cut-outs + LUPerson", lup34: "MARS + web cut-outs + LUPerson (⅓)" }[s.data]}`;
         return s.labels ? `Labels (${s.all ? 625 : 525} people, ${s.P} per step, ${s.tricks ? "with extras" : "plain"}) on top of ${pre}.`
           : `No labels at all: just ${pre}.`;
