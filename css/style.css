@@ -742,11 +742,11 @@ body.busy *, body.busy *::before, body.busy *::after { animation-play-state: pau
 @media (max-width: 900px) { .nx-grid, .nx-rules { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------------------------ GitHub card (sidebar) and the paper card */
-.gh-card { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px;
+.gh-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 12px;
   background: var(--yellow); color: #171614; border-color: #171614; box-shadow: 3px 3px 0 var(--side-fg); transition: transform .12s, box-shadow .12s; }
 .gh-card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--side-fg); }
 .gh-card b { display: block; font: 800 15px/1.1 var(--display); font-stretch: 80%; letter-spacing: -0.01em; text-transform: uppercase; }
-.gh-card small { display: block; font: 600 10px/1.3 var(--mono); margin-top: 2px; word-break: break-all; opacity: .8; }
+.gh-card small { display: block; font: 600 9.5px/1.3 var(--mono); letter-spacing: -0.02em; margin-top: 2px; white-space: nowrap; opacity: .8; }
 .gh-ic { width: 34px; height: 34px; border-radius: 4px; background: #171614; color: var(--yellow); display: grid; place-items: center; }
 .gh-ic .ic { width: 20px; height: 20px; }
 .gh-go { width: 16px; height: 16px; }
@@ -767,3 +767,4 @@ body.busy *, body.busy *::before, body.busy *::after { animation-play-state: pau
 .end-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tbl .tbl-sub { display: block; font-size: 12px; color: var(--ink-2); font-weight: 400; margin-top: 2px; }
 .tbl td:first-child { min-width: 220px; }
+.live .stage-head .live-another { margin-left: auto; align-self: flex-start; white-space: nowrap; }

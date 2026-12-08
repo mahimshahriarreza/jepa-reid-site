@@ -298,7 +298,7 @@ window.LabPage = (() => {
       return [r.size === "large" ? "ViT-L" : "", `${r.blocks === 12 && r.size !== "large" ? "all 12" : "last " + r.blocks} layers`, r.hr ? "256×128" : "128×64", `P${r.P}`, r.cam_adv ? "cam loss" : "",
         r.pretrain !== "none" ? r.pretrain.replace("cut_", "cut-outs ") : "", r.extra ? "+iLIDS" : "", r.train_all ? "625" : ""].filter(Boolean).join(" · ");
     }
-    const obj = { none: "random", lejepa: "single-frame", temporal: "temporal" }[r.objective];
+    const obj = { none: "random", lejepa: "single-frame", temporal: "temporal", temporal_parts: "body parts" }[r.objective];
     const data = r.objective === "none" ? "" : { mars: "MARS", web_v1: "web v1", web_v2: "web v2", lup: "LUPerson" }[r.data] +
       (r.data === "lup" && r.web_max_frac && r.web_max_frac < 0.4 ? " ⅓" : "");
     if (r.kind === "pretrain") return [obj, data, "no labels"].filter(Boolean).join(" · ");
@@ -336,6 +336,7 @@ window.LabPage = (() => {
     document.querySelectorAll("#l-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.m === st.model));
     drawPresets();
     drawDiagram(); drawScore(); drawBoard(); drawMini(); drawLive();
+    view.querySelector("#l-another").hidden = st.model === "ours";     // ours: the button sits on the live card instead
   }
 
   let liveKey = null;
@@ -390,7 +391,9 @@ window.LabPage = (() => {
       const b = e.target.closest("[data-run]");
       if (b) jumpTo(b.dataset.run);
     });
-    view.querySelector("#l-another").addEventListener("click", () => { st.qi = Math.floor(Math.random() * meta.query.length); drawMini(); drawLive(); });
+    const another = () => { st.qi = Math.floor(Math.random() * meta.query.length); drawMini(); drawLive(); };
+    view.querySelector("#l-another").addEventListener("click", another);
+    els.live.addEventListener("click", (e) => { if (e.target.closest("[data-another]")) another(); });   // the live card's own button
     update();
   }
 
